@@ -10,6 +10,8 @@ class Place extends Model
         'name',
         'description',
         'location',
+        'latitude',
+        'longitude',
     ];
 
     public function category()
@@ -17,8 +19,4 @@ class Place extends Model
     return $this->belongsTo(Category::class);
     }
 
-    public function images() 
-    {
-        return $this->hasMany(related: PlaceImage::class);
-    }
 }

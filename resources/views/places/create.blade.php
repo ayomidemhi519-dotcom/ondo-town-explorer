@@ -3,60 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add a Place | Ondo Town Explorer</title>
-
+    <title>Add New Place | Ondo Town Explorer</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="min-h-screen bg-slate-100 font-sans text-slate-800">
+<body class="bg-slate-100 text-slate-800 min-h-screen">
 
-    <!-- Navigation Bar -->
-    <nav class="bg-slate-900 px-6 py-5 text-white shadow-md">
-        <div class="mx-auto flex max-w-6xl items-center justify-between">
-
-            <h2 class="text-xl font-bold md:text-2xl">
+    <!-- Navigation -->
+    <nav class="bg-slate-900 text-white px-6 py-5">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">
                 Ondo Town Explorer
-            </h2>
+            </h1>
 
-            <a href="/"
-               class="rounded-lg px-4 py-2 transition hover:bg-slate-800">
-                Home
+            <a href="/places"
+               class="text-sm text-slate-300 hover:text-orange-400">
+                Back to Places
             </a>
-
         </div>
     </nav>
 
-    <!-- Main Section -->
-    <main class="mx-auto max-w-3xl px-5 py-12">
+    <!-- Main Content -->
+    <main class="max-w-3xl mx-auto px-4 py-12">
 
         <div class="mb-8">
-
-            <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-blue-900">
-                Explore and Discover
+            <p class="text-orange-600 font-semibold text-sm uppercase tracking-wider">
+                Place Management
             </p>
 
-            <h1 class="text-3xl font-bold tracking-tight text-slate-950 md:text-4xl">
+            <h2 class="text-3xl font-bold text-slate-900 mt-2">
                 Add a New Place
-            </h1>
+            </h2>
 
-            <p class="mt-3 leading-7 text-slate-600">
-                Help people discover Ondo Town by adding a place
-                and sharing useful information about it.
+            <p class="text-slate-600 mt-2">
+                Add a place to help visitors discover Ondo Town.
             </p>
-
         </div>
 
         <!-- Form Card -->
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-9">
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 md:p-8">
 
-            <form action="/places" method="POST">
+            <form action="/places" method="POST" class="space-y-6">
                 @csrf
 
                 <!-- Place Name -->
-                <div class="mb-6">
-
-                    <label for="name"
-                           class="mb-2 block text-sm font-semibold text-slate-700">
+                <div>
+                    <label for="name" class="block text-sm font-semibold mb-2">
                         Place Name
                     </label>
 
@@ -66,21 +58,18 @@
                         name="name"
                         value="{{ old('name') }}"
                         placeholder="Enter the name of the place"
+                        class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         required
-                        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-900 focus:ring-2 focus:ring-blue-100"
                     >
 
                     @error('name')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                     @enderror
-
                 </div>
 
                 <!-- Description -->
-                <div class="mb-6">
-
-                    <label for="description"
-                           class="mb-2 block text-sm font-semibold text-slate-700">
+                <div>
+                    <label for="description" class="block text-sm font-semibold mb-2">
                         Description
                     </label>
 
@@ -88,22 +77,19 @@
                         id="description"
                         name="description"
                         rows="5"
-                        placeholder="Describe this place and what makes it special..."
+                        placeholder="Describe this place and why visitors should know about it"
+                        class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         required
-                        class="w-full resize-y rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-900 focus:ring-2 focus:ring-blue-100"
                     >{{ old('description') }}</textarea>
 
                     @error('description')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                     @enderror
-
                 </div>
 
                 <!-- Location -->
-                <div class="mb-8">
-
-                    <label for="location"
-                           class="mb-2 block text-sm font-semibold text-slate-700">
+                <div>
+                    <label for="location" class="block text-sm font-semibold mb-2">
                         Location
                     </label>
 
@@ -113,50 +99,97 @@
                         name="location"
                         value="{{ old('location') }}"
                         placeholder="Enter the area or address"
+                        class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         required
-                        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-900 focus:ring-2 focus:ring-blue-100"
                     >
 
                     @error('location')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                     @enderror
+                </div>
 
+                <!-- Coordinates -->
+                <div class="border-t border-slate-200 pt-6">
+                    <h3 class="font-semibold text-slate-900 mb-2">
+                        Map Coordinates (Optional)
+                    </h3>
+
+                    <p class="text-sm text-slate-500 mb-5">
+                        You can leave these fields empty if you don't know the coordinates.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        <div>
+                            <label for="latitude" class="block text-sm font-semibold mb-2">
+                                Latitude
+                            </label>
+
+                            <input
+                                type="number"
+                                step="any"
+                                id="latitude"
+                                name="latitude"
+                                value="{{ old('latitude') }}"
+                                placeholder="Optional"
+                                class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+
+                            @error('latitude')
+                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label for="longitude" class="block text-sm font-semibold mb-2">
+                                Longitude
+                            </label>
+
+                            <input
+                                type="number"
+                                step="any"
+                                id="longitude"
+                                name="longitude"
+                                value="{{ old('longitude') }}"
+                                placeholder="Optional"
+                                class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+
+                            @error('longitude')
+                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                    </div>
                 </div>
 
                 <!-- Buttons -->
-                <div class="flex flex-col gap-3 border-t border-slate-100 pt-6 sm:flex-row">
+                <div class="flex flex-col sm:flex-row gap-3 pt-4">
 
                     <button
                         type="submit"
-                        class="rounded-lg bg-blue-950 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-900 focus:ring-offset-2"
+                        class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-6 py-3 rounded-lg transition"
                     >
-                        + Add Place
+                        Save Place
                     </button>
 
                     <a
                         href="/places"
-                        class="rounded-lg border border-slate-300 px-6 py-3 text-center font-semibold text-slate-700 transition hover:bg-slate-100"
+                        class="text-center border border-slate-300 hover:bg-slate-100 font-semibold px-6 py-3 rounded-lg transition"
                     >
-                        Back to Places
+                        Cancel
                     </a>
 
                 </div>
 
             </form>
-
         </div>
 
-        <!-- Footer Text -->
-        <p class="mt-8 text-center text-sm text-slate-500">
-            Discover the beauty, culture, and attractions of Ondo.
+        <p class="text-center text-sm text-slate-500 mt-6">
+            &copy; {{ date('Y') }} Ondo Town Explorer
         </p>
 
     </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-200 bg-white py-6 text-center text-sm text-slate-500">
-        &copy; {{ date('Y') }} Ondo Town Explorer. All rights reserved.
-    </footer>
 
 </body>
 </html>

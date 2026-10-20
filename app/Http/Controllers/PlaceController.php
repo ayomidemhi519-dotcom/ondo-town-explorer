@@ -29,6 +29,7 @@ class PlaceController extends Controller
         return view('places.create');
     }
 
+
     // Save a new place
     public function store(Request $request)
     {
@@ -36,16 +37,21 @@ class PlaceController extends Controller
             'name' => 'required',
             'description' => 'required',
             'location' => 'required',
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
         ]);
 
         Place::create([
             'name' => $request->name,
             'description' => $request->description,
             'location' => $request->location,
+            'latitude' => $request->latitude,
+            'longitude' => $request->longitude,
         ]);
 
-        return redirect('/places');
-    }
+    return redirect('/places');
+}
+
 
     // Display the admin dashboard
     public function dashboard()
@@ -75,6 +81,7 @@ class PlaceController extends Controller
         return view('places.edit', compact('place'));
     }
 
+    
     // Update a place
     public function update(Request $request, $id)
     {
@@ -82,6 +89,8 @@ class PlaceController extends Controller
             'name' => 'required',
             'description' => 'required',
             'location' => 'required',
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
         ]);
 
         $place = Place::findOrFail($id);
@@ -90,8 +99,11 @@ class PlaceController extends Controller
             'name' => $request->name,
             'description' => $request->description,
             'location' => $request->location,
+            'latitude' => $request->latitude,
+            'longitude' => $request->longitude,
         ]);
 
         return redirect('/places');
     }
+
 }
