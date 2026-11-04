@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -46,6 +47,13 @@
                 </div>
             @endif
 
+            <!-- Success Message -->
+            @if (session('status'))
+                <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm mb-5">
+                    {{ session('status') }}
+                </div>
+            @endif
+
             <!-- Login Form -->
             <form action="/admin/login" method="POST" class="space-y-5">
 
@@ -84,6 +92,16 @@
                         required
                         autocomplete="current-password"
                     >
+                </div>
+
+                <!-- Forgot Password Link -->
+                <div class="text-right">
+                    <a
+                        href="{{ route('password.request') }}"
+                        class="text-sm font-semibold text-orange-600 hover:text-orange-700"
+                    >
+                        Forgot Password?
+                    </a>
                 </div>
 
                 <!-- Login Button -->
