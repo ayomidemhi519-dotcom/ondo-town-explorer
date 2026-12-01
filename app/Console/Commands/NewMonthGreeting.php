@@ -2,29 +2,23 @@
 
 namespace App\Console\Commands;
 
+use App\Mail\HappyNewMonthMail;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Mail;
 
 class NewMonthGreeting extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'app:new-month-greeting';
+    protected $signature = 'greeting:send';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Command description';
+    protected $description = 'Send a Happy New Month email';
 
-    /**
-     * Execute the console command.
-     */
-    public function handle()
+    public function handle(): int
     {
-        //
+        Mail::to('ayomidemhi@gmail.com')
+            ->send(new HappyNewMonthMail());
+
+        $this->info('Happy New Month email sent successfully!');
+
+        return self::SUCCESS;
     }
 }
